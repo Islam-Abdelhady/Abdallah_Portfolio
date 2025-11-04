@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>عبد الله محمد - بورتفوليو شيف</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@200;400;700;900&display=swap");
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Tajawal", sans-serif;
+        background-color: #f7f8f9; /* Light background color */
+        color: #333;
+      }
+      .header-bg {
+        background-color: #a34858; /* Deep red/brown reflecting kitchen warmth */
+        background-image: linear-gradient(135deg, #a34858 0%, #e74c3c 100%);
+      }
+      .section-title {
+        color: #a34858;
+        border-bottom: 3px solid #e74c3c;
+        display: inline-block;
+        padding-bottom: 0.25rem;
+      }
+      .card-skill {
+        background-color: #ffffff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-skill:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+      }
+      /* Adjusted for RTL */
+      .experience-item {
+        border-right: 4px solid #a34858;
+        padding-right: 1.5rem;
+        position: relative;
+      }
+      .experience-item::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        background-color: #e74c3c;
+        border-radius: 50%;
+        position: absolute;
+        right: -8px;
+        top: 0.5rem;
+        z-index: 10;
+      }
+      .gallery-item img {
+        transition: transform 0.3s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <span class="text-2xl font-extrabold text-[#A34858]"
+              >الشيف عبد الله محمد</span
+            >
+          </div>
+          <!-- Mobile Menu Button -->
+          <div class="sm:hidden">
+            <button
+              id="menu-button"
+              class="text-[#333] hover:text-[#E74C3C] focus:outline-none"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16m-7 6h7"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <!-- Main Navigation -->
+          <div class="hidden sm:block">
+            <div class="flex space-x-4">
+              <a
+                href="#about"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >عني</a
+              >
+              <a
+                href="#experience"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >الخبرة</a
+              >
+              <a
+                href="#gallery"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >معرض الصور</a
+              >
+              <a
+                href="#awards"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >الجوائز</a
+              >
+              <a
+                href="#skills"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >المهارات</a
+              >
+              <a
+                href="#education"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >التعليم</a
+              >
+              <a
+                href="#philosophy"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >فلسفتي</a
+              >
+              <a
+                href="#contact"
+                class="text-gray-700 hover:text-[#E74C3C] px-3 py-2 rounded-md text-sm font-medium transition duration-150"
+                >تواصل</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile Menu Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden sm:hidden px-2 pt-2 pb-3 space-y-1 text-center"
+      >
+        <a
+          href="#about"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >عني</a
+        >
+        <a
+          href="#experience"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >الخبرة</a
+        >
+        <a
+          href="#gallery"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >معرض الصور</a
+        >
+        <a
+          href="#awards"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >الجوائز</a
+        >
+        <a
+          href="#skills"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >المهارات</a
+        >
+        <a
+          href="#education"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >التعليم</a
+        >
+        <a
+          href="#philosophy"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >فلسفتي</a
+        >
+        <a
+          href="#contact"
+          class="text-gray-700 hover:bg-gray-100 block px-3 py-2 rounded-md text-base font-medium transition duration-150"
+          >تواصل</a
+        >
+      </div>
+    </nav>
+
+    <!-- Header & Personal Summary -->
+    <header id="about" class="header-bg text-white py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Profile Picture -->
+        <div
+          class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-4 border-4 border-white shadow-xl bg-gray-200 flex items-center justify-center"
+        >
+          <img
+            src="https://i.ibb.co/tpM0qtbc/IMG-20241219-WA0006-2.jpg"
+            alt="Abdallah Mohamed profile picture"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h1 class="text-5xl font-extrabold mb-2">عبد الله محمد</h1>
+        <p class="text-2xl font-medium mb-6">
+          شيف دي بارتي | متخصص في عمليات الأغذية والمشروبات
+        </p>
+        <p
+          class="max-w-2xl mx-auto text-lg leading-relaxed bg-black bg-opacity-10 p-4 rounded-xl shadow-lg"
+        >
+          **محترف ضيافة معتمد** بخبرة تزيد عن 13 عامًا في قيادة وتطوير فرق الطهي
+          في قطاع الأغذية والمشروبات. أمتلك خبرة مثبتة في **افتتاح وتشغيل
+          المطابخ** في أسواق متعددة (مصر، السعودية، الكويت، البحرين)، مع التركيز
+          على **تحسين العمليات التشغيلية**، إدارة المخزون، ومراقبة الجودة. أجمع
+          بين الأساس الأكاديمي في فنون الطهي والخبرة العملية العميقة لضمان
+          التميز في الخدمة وتعزيز رضا الضيوف.
+        </p>
+      </div>
+    </header>
+
+    <!-- Professional Experience Section -->
+    <section id="experience" class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold mb-10 text-center section-title mx-auto">
+          الخبرة المهنية
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="experience-item">
+            <h3 class="text-xl font-semibold text-[#A34858]">
+              شيف دي بارتي (Chef de partie)
+            </h3>
+            <p class="text-lg font-medium text-gray-700">
+              مطعم زوبا - الهملة، البحرين
+            </p>
+            <p class="text-sm text-gray-500 mb-2">أكتوبر 2024 – حتى الآن</p>
+            <ul class="text-gray-600 text-sm list-disc pr-5 space-y-1">
+              <li>قيادة الفريق والعمل على تطويره.</li>
+              <li>
+                متابعة الهدر وإرسال التقارير، تخطيط العمليات، ومراقبة المخزون.
+              </li>
+              <li>الإشراف على صيانة الآلات وإصلاحها.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <h3 class="text-xl font-semibold text-[#A34858]">
+              شيف دي بارتي ومدرب (فريق الافتتاح)
+            </h3>
+            <p class="text-lg font-medium text-gray-700">
+              مطعم زوبا - الخيران، الكويت
+            </p>
+            <p class="text-sm text-gray-500 mb-2">مايو 2024 – يونيو 2024</p>
+            <ul class="text-gray-600 text-sm list-disc pr-5 space-y-1">
+              <li>لعبت دورًا رئيسيًا في افتتاح المطبخ الجديد وقيادة الفريق.</li>
+              <li>إدارة تحضير الطعام، ومراقبة الجودة، وتنسيق الفريق.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <h3 class="text-xl font-semibold text-[#A34858]">
+              شيف دي بارتي (Chef de partie)
+            </h3>
+            <p class="text-lg font-medium text-gray-700">
+              مطعم زوبا - القاهرة، مصر
+            </p>
+            <p class="text-sm text-gray-500 mb-2">مايو 2023 – أبريل 2024</p>
+            <ul class="text-gray-600 text-sm list-disc pr-5 space-y-1">
+              <li>قيادة الفريق وتطويره، ومتابعة الهدر والتقارير.</li>
+              <li>تخطيط العمليات، مراقبة المخزون، وتطبيق لوائح الشركة.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <h3 class="text-xl font-semibold text-[#A34858]">
+              شيف دي بارتي ومدرب (فريق الافتتاح)
+            </h3>
+            <p class="text-lg font-medium text-gray-700">
+              مطعم زوبا - الرياض، السعودية
+            </p>
+            <p class="text-sm text-gray-500 mb-2">مارس 2021 – مارس 2023</p>
+            <ul class="text-gray-600 text-sm list-disc pr-5 space-y-1">
+              <li>قيادة الفريق وتطويره.</li>
+              <li>المساهمة في افتتاح جميع فروع المملكة العربية السعودية.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <h3 class="text-xl font-semibold text-[#A34858]">
+              شيف دي بارتي (Chef de partie)
+            </h3>
+            <p class="text-lg font-medium text-gray-700">
+              مطعم زوبا - القاهرة، مصر
+            </p>
+            <p class="text-sm text-gray-500 mb-2">يناير 2013 – مارس 2021</p>
+            <ul class="text-gray-600 text-sm list-disc pr-5 space-y-1">
+              <li>
+                قيادة الفريق والعمل على تطويره مع معرفة كاملة بجميع المنتجات.
+              </li>
+              <li>متابعة الهدر وإرسال التقارير، وتخطيط العمليات.</li>
+            </ul>
+          </div>
+
+          <div class="experience-item">
+            <h3 class="text-xl font-semibold text-[#A34858]">شيف (Chef)</h3>
+            <p class="text-lg font-medium text-gray-700">
+              بريد باسكيت - القاهرة، مصر
+            </p>
+            <p class="text-sm text-gray-500 mb-2">فبراير 2012 – يناير 2013</p>
+            <ul class="text-gray-600 text-sm list-disc pr-5 space-y-1">
+              <li>
+                المساهمة في مطعم يركز على الطعام الطازج والبسيط، والخبز اليومي.
+              </li>
+              <li>ضمان تقديم وجبات سريعة وعالية الجودة.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold mb-10 text-center section-title mx-auto">
+          معرض الصور
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/0R5TjfcY/IMG-20210629-WA0005-2.jpg"
+              alt="أثناء الطهي"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                الشغف في المطبخ
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/ZpYF4TdY/IMG-20220328-WA0037-2.jpg"
+              alt="طبق مُزين"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                دقة التقديم
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/Hfb6vGgr/IMG-20220327-WA0041-2.jpg"
+              alt="طبق من مطعم زوبا"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                أطباق مميزة
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/zVT3nnYz/FB-IMG-1761691267770.jpg"
+              alt="طبق سلطة"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                سلطات طازجة
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/3mRy1vbQ/IMG-20240821-123548.jpg"
+              alt="الشيف أثناء العمل"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">تركيز ودقة</p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/X1sfssD/IMG-20150301-WA0007.jpg"
+              alt="صورة من التدريب"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                صورة من التدريب
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/svxCQfpk/IMG-20150304-WA0002.jpg"
+              alt="طبق حلوى"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">طبق حلوى</p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/vCxv8v1C/IMG-20220330-WA0053.jpg"
+              alt="طبق جانبي"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                إبداع في الأطباق
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/KcHN5gpf/IMG-20230713-WA0040.jpg"
+              alt="الفريق في مناسبة"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                تدريب الفريق
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/PsVJ5f8s/IMG-20240508-WA0143.jpg"
+              alt="طبق من زوبا"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                جودة التقديم
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/cWytWHt/FB-IMG-1687080838141-1.jpg"
+              alt="سلطة معدة"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                مكونات طازجة
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/CptQ8hJX/FB-IMG-1687080816134-1.jpg"
+              alt="بوفيه"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                تجهيز بوفيه
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/Tq208BR4/IMG-20220328-WA0040.jpg"
+              alt="طبق زوبا"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                أطباق مميزة
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/SX32Pz3r/IMG-20240508-WA0152.jpg"
+              alt="طبق تقديم"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">لمسة فنية</p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/kVDbnkXK/IMG-20220507-WA0018-2.jpg"
+              alt="الفريق"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                العمل الجماعي
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/4ns4fyY6/FB-IMG-1687080843826-1.jpg"
+              alt="طبق سلطة"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                طبق سلطة طازجة
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/xtFPv48f/IMG-20251021-WA0019-2.jpg"
+              alt="الشيف مع الفريق"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                الشيف مع الفريق
+              </p>
+            </div>
+          </div>
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/XZptj10p/IMG-20240508-WA0145.jpg"
+              alt="طبق جاهز للتقديم"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">
+                طبق جاهز للتقديم
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="gallery-item group relative overflow-hidden rounded-xl shadow-lg aspect-square"
+          >
+            <img
+              src="https://i.ibb.co/NnQ4v35H/FB-IMG-1761690999601.jpg"
+              alt="طبق فاخر"
+              class="w-full h-full object-cover"
+            />
+            <div
+              class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+            >
+              <p class="text-white text-center font-semibold p-4">طبق فاخر</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards and Recognition Section -->
+    <section id="awards" class="py-16 bg-[#f7f8f9]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold mb-10 text-center section-title mx-auto">
+          الجوائز والتقدير
+        </h2>
+        <div
+          class="bg-white p-6 rounded-xl shadow-lg border-r-4 border-[#A34858] flex items-center justify-center text-center"
+        >
+          <div>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-16 h-16 mx-auto mb-4 text-[#E74C3C]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
+              />
+            </svg>
+            <h3 class="text-xl font-bold text-[#A34858]">
+              موظف الشهر - مطعم زوبا
+            </h3>
+            <p class="text-lg text-gray-700">نوفمبر 2013</p>
+            <p class="text-gray-600 mt-2">
+              تقديراً للجهود المتميزة والأداء الاستثنائي خلال الشهر.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Competencies (Skills) Section -->
+    <section id="skills" class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold mb-10 text-center section-title mx-auto">
+          المهارات الأساسية
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">قيادة وتدريب الفرق</h3>
+            <p class="text-sm text-gray-600">
+              بناء وتطوير فرق عمل قوية ومنتجة.
+            </p>
+          </div>
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">
+              إدارة عمليات المطبخ
+            </h3>
+            <p class="text-sm text-gray-600">
+              خبرة في تخطيط وجدولة العمليات اليومية.
+            </p>
+          </div>
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">افتتاح المطاعم</h3>
+            <p class="text-sm text-gray-600">
+              المساهمة في إطلاق فروع جديدة بنجاح.
+            </p>
+          </div>
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">
+              إدارة المخزون والتكاليف
+            </h3>
+            <p class="text-sm text-gray-600">
+              مراقبة الهدر، الطلبيات، وضبط التكاليف.
+            </p>
+          </div>
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">
+              سلامة الأغذية والنظافة
+            </h3>
+            <p class="text-sm text-gray-600">
+              تطبيق معايير (HACCP) وضمان الجودة.
+            </p>
+          </div>
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">حل المشكلات</h3>
+            <p class="text-sm text-gray-600">
+              نهج إبداعي لحل التحديات التشغيلية.
+            </p>
+          </div>
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">
+              التخطيط الاستراتيجي
+            </h3>
+            <p class="text-sm text-gray-600">
+              المساهمة في وضع خطط العمل وتحقيقها.
+            </p>
+          </div>
+          <!-- Skill Card -->
+          <div class="card-skill p-5 rounded-lg text-center">
+            <h3 class="font-bold text-lg text-[#A34858]">العلاقات مع الضيوف</h3>
+            <p class="text-sm text-gray-600">
+              ضمان تجربة عملاء ممتازة ورضا تام.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Qualifications Section -->
+    <section id="education" class="py-16 bg-[#f7f8f9]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold mb-10 text-center section-title mx-auto">
+          التعليم والمؤهلات
+        </h2>
+        <div class="space-y-6">
+          <!-- New Certificate -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border-r-4 border-[#A34858]"
+          >
+            <h3 class="text-xl font-bold text-[#A34858]">
+              برنامج إعداد السفراء (Creating Ambassadors Program)
+            </h3>
+            <p class="text-lg text-gray-700">
+              Rhythm | معهد الضيافة (Institute of Hospitality)
+            </p>
+            <p class="text-sm text-gray-500">ديسمبر 2019 (16 ساعة تدريبية)</p>
+          </div>
+          <!-- New Certificate -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border-r-4 border-[#A34858]"
+          >
+            <h3 class="text-xl font-bold text-[#A34858]">
+              دورة الإسعافات الأولية
+            </h3>
+            <p class="text-lg text-gray-700">منصة إدراك (Edraak)</p>
+            <p class="text-sm text-gray-500">أكتوبر 2025 (ساعتان تدريبيتان)</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border-r-4 border-[#A34858]"
+          >
+            <h3 class="text-xl font-bold text-[#A34858]">
+              إدارة الأزمات، تأسيس وتشغيل المطاعم
+            </h3>
+            <p class="text-lg text-gray-700">منصة المنتور (Al Mentor)، مصر</p>
+            <p class="text-sm text-gray-500">2021</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border-r-4 border-[#A34858]"
+          >
+            <h3 class="text-xl font-bold text-[#A34858]">
+              سلامة الأغذية والنظافة (Basic Food Hygiene)
+            </h3>
+            <p class="text-lg text-gray-700">
+              شركة سيلد إير (Sealed Air / Diversey Consulting)
+            </p>
+            <p class="text-sm text-gray-500">يناير 2016</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border-r-4 border-[#A34858]"
+          >
+            <h3 class="text-xl font-bold text-[#A34858]">دبلوم فنون الطهي</h3>
+            <p class="text-lg text-gray-700">معهد إعداد الطهاة، مصر</p>
+            <p class="text-sm text-gray-500">2011 - 2012</p>
+          </div>
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border-r-4 border-[#A34858]"
+          >
+            <h3 class="text-xl font-bold text-[#A34858]">دبلوم زراعي</h3>
+            <p class="text-lg text-gray-700">مدرسة الجيزة الثانوية، مصر</p>
+            <p class="text-sm text-gray-500">2004 - 2007</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culinary Philosophy Section (Re-focused) -->
+    <section id="philosophy" class="py-16 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold mb-8 section-title mx-auto">
+          فلسفتي في القيادة والتشغيل
+        </h2>
+        <div
+          class="p-8 bg-[#A34858] bg-opacity-10 rounded-xl shadow-inner text-right"
+        >
+          <p
+            class="text-xl font-bold text-[#A34858] mb-4 border-b border-[#A34858] pb-2 inline-block"
+          >
+            النجاح في المطبخ هو مزيج من الكفاءة، القيادة، والجودة.
+          </p>
+          <p class="text-gray-700 leading-loose text-lg mt-4">
+            أؤمن بأن دوري كـ "شيف دي بارتي" يتجاوز مجرد إعداد الطعام؛ إنه يتمحور
+            حول **بناء فريق قوي** قادر على العمل بكفاءة تحت الضغط، و**إدارة
+            العمليات** بذكاء لتقليل الهدر وتعظيم الإنتاجية. خبرتي في افتتاح فروع
+            جديدة في بيئات وثقافات مختلفة علمتني أهمية **المرونة، التدريب
+            المستمر، وتطبيق المعايير** بصرامة.
+          </p>
+          <p class="text-gray-700 leading-loose text-lg mt-4">
+            بينما تمنحني خلفيتي الأكاديمية (في الزراعة وفنون الطهي) فهماً عميقاً
+            لجودة المنتج من المصدر، فإن خبرتي العملية هي التي تقود فلسفتي في
+            **تحويل هذه الجودة إلى تجربة ممتازة للضيف** كل يوم.
+          </p>
+          <p
+            class="mt-6 text-[#A34858] font-extrabold italic text-2xl text-center"
+          >
+            "القيادة هي خلق بيئة يزدهر فيها الفريق، وتتألق فيها الجودة."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact" class="header-bg text-white py-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold mb-6">تواصل معي</h2>
+        <p class="text-xl mb-6">مستعد دائماً لاستكشاف فرص ومشاريع جديدة.</p>
+        <div
+          class="space-y-4 md:space-y-0 md:flex md:justify-center md:items-center md:space-x-8 md:space-x-reverse"
+        >
+          <div class="flex items-center justify-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6 ml-2"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              ></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <a href="mailto:A2m.algazar@gmail.com" class="hover:underline"
+              >A2m.algazar@gmail.com</a
+            >
+          </div>
+          <div class="flex items-center justify-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-6 h-6 ml-2"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2 2h-3.47c-.96 0-1.85-.31-2.58-.85L7 16l-3.5 3.5c-.73.54-1.62.85-2.58.85H2a2 2 0 0 1-2-2v-3c0-.96.31-1.85.85-2.58L12 3.5l3.5 3.5c.73.54 1.62.85 2.58.85H20a2 2 0 0 1 2 2z"
+              ></path>
+            </svg>
+            <span class="ltr:ml-2 rtl:mr-2">(البحرين) 33709230 973+</span>
+          </div>
+          <div class="flex items-center justify-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="ml-2"
+            >
+              <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99 0-3.903-.52-5.687-1.475l-6.351 1.688z"
+              />
+            </svg>
+            <a
+              href="https://wa.me/201156445532"
+              target="_blank"
+              class="hover:underline"
+              >واتساب (مصر)</a
+            >
+          </div>
+        </div>
+        <p class="text-sm mt-8 opacity-75">
+          © 2024 عبد الله محمد. جميع الحقوق محفوظة.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      document
+        .getElementById("menu-button")
+        .addEventListener("click", function () {
+          const mobileMenu = document.getElementById("mobile-menu");
+          mobileMenu.classList.toggle("hidden");
+        });
+
+      // Close mobile menu when a link is clicked
+      document.querySelectorAll("#mobile-menu a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("mobile-menu").classList.add("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>
